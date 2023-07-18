@@ -19,7 +19,7 @@ $ R
 > install.packages( c("AlphaSimR", "argparse") )
 ```
 
-## Running
+## Usage
 To start a simulation, run the `RunSims.R` script.
 ```shell
 $ Rscript RunSims.R
@@ -33,9 +33,9 @@ Usage example:
 $ Rscript RunSims.R -ni --model rf --nCores 10
 ```
 In this command, the parameters mean:
-- `-ni`: skip interactive menu in the beginning
-- `--model rf`: random forest model
-- `--nCores 10`: run software in 10 cores
+- `-ni`: skip interactive menu in the beginning.
+- `--model rf`: use random forest prediction model.
+- `--nCores 10`: run software in 10 cores.
 
 Non-specified parameters are set to their default values. Default values are set in `ParameterSettings.R` file.
 
