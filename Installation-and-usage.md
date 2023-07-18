@@ -33,7 +33,7 @@ Usage example:
 $ Rscript RunSims.R -ni --model rf --nCores 10
 ```
 In this command, the parameters mean:
-- `-ni`: skip interactive menu in the beginning.
+- `-ni`: skip interactive menu.
 - `--model rf`: use random forest prediction model.
 - `--nCores 10`: run software in 10 cores.
 
