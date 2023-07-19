@@ -1,10 +1,5 @@
 ## Installation
-First, install all dependencies. This can be done running:
-```shell
-$ Rscript InstallDependencies.R
-```
-
-Alternatively, you can run this script from an interactive R session:
+First, install all dependencies. This can be done running the `InstallDependencies.R` script from an interactive R session:
 ```shell
 $ R
 ...
