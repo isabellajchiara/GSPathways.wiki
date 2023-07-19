@@ -28,7 +28,7 @@ In this step, the simulations are run and their outputs are collected. The repli
 - The replicas are simulated **sequentially** when the `nCores = 1`. They will also be run sequentially when the parallelism is implemented for the model. This means the replicas will be run sequentially but the model will be run in parallel.
 - In all other cases, replicas will be run in **parallel**.
 
-In both alternatives, the simulation outputs a list of results of a simulation. These results are then put together in single matrices by the function `bindSimResults(res)`
+In both alternatives, the simulation outputs a list of results of replicas. These results are then put together in single matrices or lists of matrices by the function `bindSimResults(res)`
 
 ### Writing results
 Finally, the ouput directory is created and the output data files are stored in it.
