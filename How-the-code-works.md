@@ -32,21 +32,3 @@ In both alternatives, the simulation outputs a list of results of a simulation. 
 
 ### Writing results
 Finally, the ouput directory is created and the output data files are stored in it.
-
-## Parallel execution
-This code has 2 different implementations of parallelism.
-
-1. **Model parallelism**: In this method, the model is trained in parallel. Useful when the model takes long to train. This option is chosen when the used model was implemented with the option of parallelism.
-2. **Replica parallelism**: In this method, the replicas will be processed in parallel. This implementation is used when the used model has no support for parallelism.
-
-### Advantages and disadvantages
-- Model parallelism advantages:
-    - Great speedup potential
-- Model parallelism disadvantages:
-    - Specific implementation for each model.
-    - Some models can't be run in parallel.
-- Replica parallelism advantages:
-    - Can be applied to any model
-- Replica parallelism disadvantages:
-    - Speedup is limited to number of replicas.
-    - Uses great amount of memory
