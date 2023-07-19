@@ -1,5 +1,48 @@
-## Parallel execution
-Parallelism was implemented in two ways: Model parallelism and Replica parallelism.
+The software will use parallel computing when the `--nCores` parameter is set to a value greater than 1.
 
-1. **Model parallelism**: In this method, the model is trained in parallel. Useful when the model takes long to train. This option is chosen when the used model was implemented with the option of parallelism.
-2. **Replica parallelism**: In this method, the replicas will be processed in parallel. This implementation is used when the used model has no support for parallelism.
+Parallelism can be used in two ways: **Model parallelism** and **Replica parallelism**. 
+The method used depends on the value of the variable `ModelParallelism`, defined in `ModelVariables.R`.
+
+### Model parallelism 
+Used when `modelParallelism = TRUE`.
+
+In this method, the prediction model is trained in parallel. It is useful when the model takes a long time to train and has a good parallel implementation.
+This option is only available for models that have support for parallelism on the software (currently, only random forest). 
+
+For help implementing model parallelism, refer to the [Implementing parallelism to a model](#implementing-parallelism-to-a-model) section.
+
+### Replica parallelism
+Used when `modelParallelism = FALSE`.
+In this method, replicas are processed in parallel between each other.
+
+By default, replica parallelism is available for every training model of the software.
+
+## Implementing parallelism to a model
+When a model takes long to train, it is recommended to implement model parallelism to it, since this method has a great potential of speeding the execution up.
+
+In order to do this, the function that trains the model should have a parallel implementation. For example, the random forest model is trained with the following function:
+```R
+rf_fit = train(ID1 ~ ., 
+               data = trainingset, 
+               method = 'rf', # 'rf stands for random forest'
+)
+```
+
+This function also has support for parallel random forest, which is applied when `'rf'` is changed to `'parRF'`. But if only this change is done, the model will still run sequentially, because we did not make other cores available for R to do parallel computing. 
+This can be done with some functions of the `doParallel` package in the following way:
+
+```R
+cl <- makePSOCKcluster(10)
+registerDoParallel(cl)
+```
+The first line stores a cluster of 10 cores in variable `cl`. 
+The second line, roughly speaking, activates this cluster, making the 10 cores available for R.
+
+After these commands, the `train` function with `parRF` method will run in parallel with 10 cores.
+
+Once the model is trained, the cluster should be stopped.
+```R
+stopCluster(cl)
+```
+
+For an example of parallel implementation, refer to the end of file `models/rf_RD.R`
