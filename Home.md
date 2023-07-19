@@ -1,3 +1,7 @@
 Welcome to the MultipleCycles wiki!
 
-Here, you can find information about how to install and run the software, how it works, how parallel computing is used and how to implement it for new prediction models.
+Some of the topics covered here include
+- How to install and run the software;
+- What is the structure of the software;
+- How parallel computing is used;
+- How to include parallel computing support for a prediction model.
