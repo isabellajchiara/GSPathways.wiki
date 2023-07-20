@@ -1,5 +1,5 @@
 ## Files and directories
-The main files and directories are:
+The main files and directories of the project are:
 - `RunSims.R`: File executed to run simulations. Parses parameters, runs simulations and writes output results.
 - `SimplifiedBreedingCyclePipeline.R`: Implementation of the simulations. Returns a list of 5 results matrices, stored in `ret`.
 - `FunctionsLibrary.R`: Defines functions that do repetitive tasks in the simulations.
