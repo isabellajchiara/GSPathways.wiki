@@ -49,4 +49,4 @@ Once the model is trained, the cluster should be stopped.
 stopCluster(cl)
 ```
 
-For the complete implementation of the random forest model, refer to [models/rf_RD.R](https://github.com/isabellajchiara/MultipleCycles/blob/main/models/RF_RD.R).
+For the complete implementation of the random forest model with support to parallel computing, refer to [models/rf_RD.R](https://github.com/isabellajchiara/MultipleCycles/blob/main/models/RF_RD.R).
