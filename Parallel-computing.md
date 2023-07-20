@@ -2,19 +2,22 @@ The software will use parallel computing when the `--nCores` parameter is set to
 
 ## Methods of parallel computing implementation
 Parallelism was implemented in two ways: **Model parallelism** and **Replica parallelism**. 
-The method used depends on the prediction model chosen and its value for the variable `ModelParallelism`, defined in `ModelVariables.R`.
+The method used depends on the prediction model chosen and its value for the variable `modelParallelism`, defined in `ModelVariables.R`.
 
 ### Model parallelism 
 Used when `modelParallelism = TRUE`.
 
+The bottleneck of a simulation is training the prediction model, as it takes more than 90% of the execution time. Therefore, speeding up the model training greatly speeds up the simulations.
 In this method, the prediction model is trained in parallel. It is useful when the model takes a long time to train and has a good parallel implementation.
-This option is only available for models that have support for parallelism on the software (currently, only random forest). 
+This option is only available for models that have support for parallelism on this software(currently, only random forest). 
 
 For help implementing model parallelism, refer to the [Implementing parallelism to a model](#implementing-parallelism-to-a-model) section.
 
 ### Replica parallelism
 Used when `modelParallelism = FALSE`.
-In this method, replicas are processed in parallel between each other.
+In this method, replicas are processed in parallel between each other. For example, if the number of cores is set to 10, replicas will be processed in batches of 10, as the following image shows.
+
+![parallelRepChart drawio](https://github.com/isabellajchiara/MultipleCycles/assets/54919459/6bed7b76-3695-4592-9a6e-804113b3a1a6)
 
 By default, replica parallelism is available for every training model of the software.
 
@@ -46,4 +49,4 @@ Once the model is trained, the cluster should be stopped.
 stopCluster(cl)
 ```
 
-For an example of parallel implementation, refer to the end of file `models/rf_RD.R`
+For the complete implementation of the random forest model, refer to [models/rf_RD.R](https://github.com/isabellajchiara/MultipleCycles/blob/main/models/RF_RD.R).
