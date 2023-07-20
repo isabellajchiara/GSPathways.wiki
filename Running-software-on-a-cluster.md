@@ -52,11 +52,13 @@ When using the **Advanced Neural Networks** prediction model, you should also sp
 
 ## Useful resource allocation parameters
 When using `sbatch` and `salloc`, these are some of the most used options for resource allocation.
-- `--time` (mandatory): specifies time to be allocated. Example: allocate 1 day and 12 hours with `--time 1-12:00:00`
-- `--mem` (highly reccommended): specifies memory to be allocated for job. Example: allocate 10GB of memory with `--mem 10G`
-- `--ntasks` (optional): specifies amount of cpus to be allocated. Example: allocate 16 cores with `--ntasks 16`
-- `--nodes` (optional): specifies amount of nodes to be allocated. Example: to specify that all cores allocated should be of the same node, use `--nodes 1` 
-- `--account` (optional): only necessary when user has more than one account. Example: for VHV lab, you specify `--account def-haricots`
+- `--time` (mandatory): specifies time to be allocated. Example: allocate 1 day and 12 hours with `--time=1-12:00:00`
+- `--mem` (highly reccommended): specifies memory to be allocated for job. Example: allocate 10GB of memory with `--mem=10G`
+- `--ntasks` (optional): specifies amount of cpus to be allocated. Example: allocate 16 cores with `--ntasks=16`
+- `--nodes` (optional): specifies amount of nodes to be allocated. Example: to specify that all cores allocated should be of the same node, use `--nodes=1` 
+- `--gpus-per-node` (optional): specifies amount of gpus to be allocated per node. Should be used with ANN model. Example: To allocate one gpu, use `--gpus-per-node=1`
+- `--account` (optional): only necessary when user has more than one account. Example: for VHV lab, you specify `--account=def-haricots`
+
 
 ## Useful commands
 These are some of the most frequently used `slurm` commands:
