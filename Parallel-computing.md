@@ -7,7 +7,8 @@ The method used depends on the prediction model chosen and its value for the var
 ### Model parallelism 
 Used when `modelParallelism = TRUE`.
 
-The bottleneck of a simulation is training the prediction model, as it takes more than 90% of the execution time. Therefore, speeding up the model training greatly speeds up the simulations.
+The bottleneck of a simulation is training the prediction model, as it takes more than 90% of the execution time. Therefore, speeding up model training greatly speeds up the simulations.
+
 In this method, the prediction model is trained in parallel. It is useful when the model takes a long time to train and has a good parallel implementation.
 This option is only available for models that have support for parallelism on this software(currently, only random forest). 
 
@@ -19,7 +20,7 @@ In this method, replicas are processed in parallel between each other. For examp
 
 ![parallelRepChart drawio](https://github.com/isabellajchiara/MultipleCycles/assets/54919459/6bed7b76-3695-4592-9a6e-804113b3a1a6)
 
-By default, replica parallelism is available for every training model of the software.
+By default, replica parallelism is available for every training model of the software except for ANNs, which use GPUs.
 
 ## Implementing parallelism to a model
 When a model takes long to train, it is recommended to implement model parallelism to it, since this method has a great potential of speeding the execution up.
