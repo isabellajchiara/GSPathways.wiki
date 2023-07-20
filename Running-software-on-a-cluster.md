@@ -38,7 +38,7 @@ The script is submitted to the cluster with `sbatch`:
 $ sbatch script.sh
 ```
 
-## ANN and GPUs
+## GPUs and the ANN model
 When using the **Advanced Neural Networks** prediction model, you should also specify the use of GPUs for the cluster, otherwise the software will take many hours to run. This can be done in the following way:
 
 ```shell
