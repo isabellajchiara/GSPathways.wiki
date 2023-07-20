@@ -1,7 +1,7 @@
 The software will use parallel computing when the `--nCores` parameter is set to a value greater than 1.
 
 ## Methods of parallel computing implementation
-Parallelism can be used in two ways: **Model parallelism** and **Replica parallelism**. 
+Parallelism was implemented in two ways: **Model parallelism** and **Replica parallelism**. 
 The method used depends on the prediction model chosen and its value for the variable `ModelParallelism`, defined in `ModelVariables.R`.
 
 ### Model parallelism 
