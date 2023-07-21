@@ -10,6 +10,7 @@ Used when `modelParallelism = TRUE`.
 The bottleneck of a simulation is training the prediction model, as it takes more than 90% of the execution time. Therefore, speeding up model training greatly speeds up the simulations.
 
 In this method, the prediction model is trained in parallel. It is useful when the model takes a long time to train and has a good parallel implementation.
+
 This option is only available for models that have support for parallelism on this software(currently, only random forest). 
 
 For help implementing model parallelism, refer to the [Implementing parallelism to a model](#implementing-parallelism-to-a-model) section.
@@ -40,10 +41,10 @@ This can be done with some functions of the `doParallel` package in the followin
 cl <- makePSOCKcluster(10)
 registerDoParallel(cl)
 ```
-The first line stores a cluster of 10 cores in variable `cl`. 
+The first line stores a cluster of 10 cores in the variable `cl`. 
 The second line, roughly speaking, activates this cluster, making the 10 cores available for R.
 
-After these commands, the `train` function with `parRF` method will run in parallel with 10 cores.
+After these commands, the `train` function with `parRF` method will run in parallel with 10 cores. This basically splits the trees to be trained between the 10 cores. 
 
 Once the model is trained, the cluster should be stopped.
 ```R
